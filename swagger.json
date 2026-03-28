@@ -1,0 +1,202 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Final Project API - W05 Part 1",
+    "description": "Two collections with full CRUD, validation, and error handling.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current host"
+    },
+    {
+      "url": "http://localhost:8080",
+      "description": "Local"
+    }
+  ],
+  "tags": [
+    { "name": "Clubs", "description": "Clubs collection operations" },
+    { "name": "Events", "description": "Events collection operations" }
+  ],
+  "components": {
+    "schemas": {
+      "Club": {
+        "type": "object",
+        "required": ["name", "category", "description", "contactEmail", "isActive", "meetingLocation", "memberCount"],
+        "properties": {
+          "_id": { "type": "string", "example": "507f1f77bcf86cd799439011" },
+          "name": { "type": "string", "example": "Coding Club" },
+          "category": { "type": "string", "example": "Technology" },
+          "description": { "type": "string", "example": "Club focused on software projects." },
+          "contactEmail": { "type": "string", "format": "email", "example": "club@example.com" },
+          "isActive": { "type": "boolean", "example": true },
+          "meetingLocation": { "type": "string", "example": "STC 385" },
+          "memberCount": { "type": "integer", "example": 42 }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "required": ["title", "clubName", "location", "eventDate", "capacity", "registrationRequired", "organizerEmail"],
+        "properties": {
+          "_id": { "type": "string", "example": "507f1f77bcf86cd799439012" },
+          "title": { "type": "string", "example": "Hack Night" },
+          "clubName": { "type": "string", "example": "Coding Club" },
+          "location": { "type": "string", "example": "Taylor 121" },
+          "eventDate": { "type": "string", "format": "date", "example": "2026-04-06" },
+          "capacity": { "type": "integer", "example": 120 },
+          "registrationRequired": { "type": "boolean", "example": true },
+          "organizerEmail": { "type": "string", "format": "email", "example": "organizer@example.com" }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string", "example": "Validation error message" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/clubs": {
+      "get": {
+        "tags": ["Clubs"],
+        "summary": "Get all clubs",
+        "responses": {
+          "200": { "description": "Success" },
+          "500": { "description": "Server error" }
+        }
+      },
+      "post": {
+        "tags": ["Clubs"],
+        "summary": "Create a club",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Club" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" },
+          "400": { "description": "Validation error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "500": { "description": "Server error" }
+        }
+      }
+    },
+    "/clubs/{id}": {
+      "get": {
+        "tags": ["Clubs"],
+        "summary": "Get club by id",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Success" },
+          "400": { "description": "Invalid id" },
+          "404": { "description": "Not found" },
+          "500": { "description": "Server error" }
+        }
+      },
+      "put": {
+        "tags": ["Clubs"],
+        "summary": "Update club by id",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Club" }
+            }
+          }
+        },
+        "responses": {
+          "204": { "description": "Updated" },
+          "400": { "description": "Validation or id error" },
+          "404": { "description": "Not found" },
+          "500": { "description": "Server error" }
+        }
+      },
+      "delete": {
+        "tags": ["Clubs"],
+        "summary": "Delete club by id",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "204": { "description": "Deleted" },
+          "400": { "description": "Invalid id" },
+          "404": { "description": "Not found" },
+          "500": { "description": "Server error" }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "tags": ["Events"],
+        "summary": "Get all events",
+        "responses": {
+          "200": { "description": "Success" },
+          "500": { "description": "Server error" }
+        }
+      },
+      "post": {
+        "tags": ["Events"],
+        "summary": "Create an event",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Event" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Created" },
+          "400": { "description": "Validation error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "500": { "description": "Server error" }
+        }
+      }
+    },
+    "/events/{id}": {
+      "get": {
+        "tags": ["Events"],
+        "summary": "Get event by id",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Success" },
+          "400": { "description": "Invalid id" },
+          "404": { "description": "Not found" },
+          "500": { "description": "Server error" }
+        }
+      },
+      "put": {
+        "tags": ["Events"],
+        "summary": "Update event by id",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Event" }
+            }
+          }
+        },
+        "responses": {
+          "204": { "description": "Updated" },
+          "400": { "description": "Validation or id error" },
+          "404": { "description": "Not found" },
+          "500": { "description": "Server error" }
+        }
+      },
+      "delete": {
+        "tags": ["Events"],
+        "summary": "Delete event by id",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "204": { "description": "Deleted" },
+          "400": { "description": "Invalid id" },
+          "404": { "description": "Not found" },
+          "500": { "description": "Server error" }
+        }
+      }
+    }
+  }
+}

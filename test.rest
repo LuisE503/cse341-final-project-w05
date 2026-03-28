@@ -1,0 +1,69 @@
+@baseUrl = http://localhost:8080
+
+### Health check
+GET {{baseUrl}}/
+
+### Swagger
+GET {{baseUrl}}/api-docs
+
+### GET all clubs
+GET {{baseUrl}}/clubs
+
+### POST club (valid)
+POST {{baseUrl}}/clubs
+Content-Type: application/json
+
+{
+  "name": "Coding Club",
+  "category": "Technology",
+  "description": "Student club for software projects and coding practice.",
+  "contactEmail": "codingclub@example.com",
+  "isActive": true,
+  "meetingLocation": "STC 385",
+  "memberCount": 45
+}
+
+### POST club (invalid -> 400)
+POST {{baseUrl}}/clubs
+Content-Type: application/json
+
+{
+  "name": "",
+  "category": "X",
+  "description": "bad",
+  "contactEmail": "invalid-email",
+  "isActive": "yes",
+  "meetingLocation": "",
+  "memberCount": -1
+}
+
+### GET all events
+GET {{baseUrl}}/events
+
+### POST event (valid)
+POST {{baseUrl}}/events
+Content-Type: application/json
+
+{
+  "title": "Hack Night",
+  "clubName": "Coding Club",
+  "location": "Taylor 121",
+  "eventDate": "2026-04-06",
+  "capacity": 120,
+  "registrationRequired": true,
+  "organizerEmail": "organizer@example.com"
+}
+
+### POST event (invalid -> 400)
+POST {{baseUrl}}/events
+Content-Type: application/json
+
+{
+  "title": "",
+  "clubName": "",
+  "location": "",
+  "eventDate": "1",
+  "capacity": 0,
+  "registrationRequired": "yes",
+  "organizerEmail": "bad"
+}
